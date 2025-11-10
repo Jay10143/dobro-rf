@@ -1,0 +1,27 @@
+stages:
+  - test
+
+playwright-tests:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.52.0-jammy
+  variables:
+    ALLURE_ENDPOINT: "https://webpractik.qatools.cloud"
+    ALLURE_PROJECT_ID: "15"
+    ALLURE_TOKEN: "$ALLURE_TOKEN"  # Cекрет в GitLab CI/CD
+    PROJECT: "chromium" # Переменная окружения для проекта PW(браузера), например: chromium, firefox, webkit
+  script:
+    - npm ci
+    # Конфигурация Allure CLI
+    - chmod +x allurectl
+    - ./allurectl watch -- npx playwright test --reporter=line,allure-playwright --project $PROJECT
+    # Загрузка отчёта в Allure TestOps
+    #- ./allurectl upload --endpoint "$ALLURE_ENDPOINT" --token "$ALLURE_TOKEN" --project-id "$ALLURE_PROJECT_ID" --launch-name "GitLab CI $(date +'%Y-%m-%d %H:%M')" allure-results
+  artifacts:
+    when: always
+    paths:
+      - allure-results/
+      - playwright-report/
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - master
