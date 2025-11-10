@@ -25,3 +25,4 @@ playwright-tests:
   only:
     - merge_requests
     - master
+    - main
