@@ -13,7 +13,7 @@ playwright-tests:
     - npm ci
     # Конфигурация Allure CLI
     - chmod +x allurectl
-    - ./allurectl watch -- npx playwright test --reporter=line,html,allure-playwright --project $PROJECT
+    - ./allurectl watch --results=./allure-results -- npx playwright test --reporter=line,html,allure-playwright --project $PROJECT
     # Загрузка отчёта в Allure TestOps
     #- ./allurectl upload --endpoint "$ALLURE_ENDPOINT" --token "$ALLURE_TOKEN" --project-id "$ALLURE_PROJECT_ID" --launch-name "GitLab CI $(date +'%Y-%m-%d %H:%M')" allure-results
   artifacts:
