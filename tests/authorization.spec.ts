@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import { LoginPage } from '../page-objects/login.page';
 import { DashboardPage } from '../page-objects/dashboard.page';
 
-test('volunteer authorization', async ({ page }) => {
+test('Авторизация волонтера', async ({ page }) => {
   const loginPage = new LoginPage(page);
   const dashboardPage = new DashboardPage(page);
 
