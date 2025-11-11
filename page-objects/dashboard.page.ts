@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator, expect, test } from '@playwright/test';
 
 export class DashboardPage {
   readonly page: Page;
@@ -10,7 +10,9 @@ export class DashboardPage {
   }
 
   async assertLoaded(): Promise<void> {
-    await expect(this.page).toHaveURL('dashboard/requests');
-    await expect(this.profileLink).toBeVisible({ timeout: 15000 });
+    await test.step('Проверить, что дашборд загружен', async () => {
+      await expect(this.page).toHaveURL('dashboard/requests');
+      await expect(this.profileLink).toBeVisible({ timeout: 15000 });
+    });
   }
 }

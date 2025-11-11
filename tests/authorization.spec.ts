@@ -7,23 +7,9 @@ test('Авторизация волонтера', async ({ page }) => {
   const loginPage = new LoginPage(page);
   const dashboardPage = new DashboardPage(page);
 
-  await test.step('Открыть страницу логина', async () => {
-    await loginPage.goto();
-  });
-
-  await test.step('Принять cookies', async () => {
-    await loginPage.acceptCookies();
-  });
-
-  await test.step('Ввести учетные данные', async () => {
-    await loginPage.fillCredentials(credentials.volunteer.email, credentials.volunteer.password);
-  });
-
-  await test.step('Нажать кнопку входа', async () => {
-    await loginPage.submit();
-  });
-
-  await test.step('Проверить, что дашборд загружен', async () => {
-    await dashboardPage.assertLoaded();
-  });
+  await loginPage.goto();
+  await loginPage.acceptCookies();
+  await loginPage.fillCredentials(credentials.volunteer.email, credentials.volunteer.password);
+  await loginPage.submit();
+  await dashboardPage.assertLoaded();
 });
